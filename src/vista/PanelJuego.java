@@ -12,7 +12,7 @@ public class PanelJuego extends javax.swing.JPanel {
     protected void paintComponent(java.awt.Graphics g) {
         super.paintComponent(g);
 
-        //aqui mas adelante las paletas y las bolas
+        
     }
 
     //redibujar el panel de forma segura, aunque se llame desde otro hilo
