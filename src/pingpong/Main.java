@@ -1,9 +1,15 @@
 package pingpong;
 
 import vista.VentanaPrincipal;
+
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
+import control.ControladorPaletas;
 
+/**
+ *
+ * @author Chess
+ */
 public class Main {
 
     public static void main(String[] args) {
@@ -23,24 +29,39 @@ public class Main {
             VentanaPrincipal ventana = new VentanaPrincipal();
 
             //se asignan los nombres capturados antes de mostrar la ventana
-            ventana.establecerNombresJugadores(nombreIzquierdo, nombreDerecho);
-
             ventana.setVisible(true);
+
+            // Crea el controlador de las paletas 
+            ControladorPaletas controladorPaletas
+                    = new ControladorPaletas(
+                            ventana,
+                            nombreIzquierdo,
+                            nombreDerecho
+                    );
+
+            // Le pasa el controlador de partida a la ventana
+            ventana.establecerControladorPartida(controladorPaletas.getControladorPartida());
+            ventana.establecerControladorPaletas(controladorPaletas);
         });
     }
 
-    //solicita el nombre de un jugador, si cancela o deja el campo vacio, usa un nombre por defecto
+    //solicita el nombre de un jugador
     private static String solicitarNombreJugador(String mensaje, String nombrePorDefecto) {
+
+        
         String nombre = JOptionPane.showInputDialog(
                 null,
                 mensaje,
                 "Ping Pong Multihilo Extreme",
                 JOptionPane.QUESTION_MESSAGE);
 
+        // Si el usuario cancela o deja vacío, usa un nombre por defecto
         if (nombre == null || nombre.trim().isEmpty()) {
             nombre = nombrePorDefecto;
         }
 
+        // Retorna el nombre sin espacios al inicio o final
         return nombre.trim();
     }
+
 }

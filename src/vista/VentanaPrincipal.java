@@ -12,12 +12,18 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
     //ejemplo para saber si el juego esta en pausa o no
     private boolean enPausaEjemplo = false;
+    private control.ControladorPartida controladorPartida;
 
     public VentanaPrincipal() {
         initComponents();
         setLocationRelativeTo(null); 
         configurarEventosTeclado();
         conectarBotones();
+    }
+    private control.ControladorPaletas controladorPaletas;
+
+    public void establecerControladorPaletas(control.ControladorPaletas cp) {
+    this.controladorPaletas = cp;
     }
 
     //recibe los nombres capturados en Main y los muestra en el marcador
@@ -27,8 +33,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         lblNombreDerecho.setText(nombreDerecho);
 
     }
-
-    //conecta cada boton con su metodo correspondiente
+    public void establecerControladorPartida(control.ControladorPartida cp) {
+    this.controladorPartida = cp;
+    }
+    //conecta cada boton 
     private void conectarBotones() {
 
         btnIniciar.addActionListener(evt -> iniciarJuego());
@@ -37,8 +45,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
     }
 
-    //teclas de movimiento (W, S, flechas), pero todavia no mueve nada
-    //eso lo va a implementar el Integrante 2 Cris
+    //teclas de movimiento (W, S, flechas)
+    
     private void configurarEventosTeclado() {
 
         setFocusable(true);
@@ -48,26 +56,26 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             @Override
             public void keyPressed(KeyEvent e) {
 
-                switch (e.getKeyCode()) {
+            switch (e.getKeyCode()) {
 
-                    case KeyEvent.VK_W:
-                        //Integrante 2
-                        break;
+                case KeyEvent.VK_W:
+                    if (controladorPaletas != null) controladorPaletas.presionarTecla(e.getKeyCode());
+                    break;
 
-                    case KeyEvent.VK_S:
-                        //Integrante 2
-                        break;
+                case KeyEvent.VK_S:
+                    if (controladorPaletas != null) controladorPaletas.presionarTecla(e.getKeyCode());
+                    break;
 
-                    case KeyEvent.VK_UP:
-                        //Integrante 2
-                        break;
+                case KeyEvent.VK_UP:
+                    if (controladorPaletas != null) controladorPaletas.presionarTecla(e.getKeyCode());
+                    break;
 
-                    case KeyEvent.VK_DOWN:
-                        //Integrante 2
-                        break;
+                case KeyEvent.VK_DOWN:
+                    if (controladorPaletas != null) controladorPaletas.presionarTecla(e.getKeyCode());
+                    break;
 
-                    default:
-                        break;
+                default:
+                    break;
                 }
 
             }
@@ -75,7 +83,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             @Override
             public void keyReleased(KeyEvent e) {
 
-                //Integrante 2
+                if (controladorPaletas != null) controladorPaletas.soltarTecla(e.getKeyCode());
+        
             }
 
         });
@@ -88,7 +97,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         System.out.println("Iniciar");
 
         requestFocusInWindow();
-
+        
+        if (controladorPartida != null) controladorPartida.iniciarPartida();
     }
 
     //boton Pausar/Reanudar 
@@ -99,6 +109,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         String estado = enPausaEjemplo ? "PAUSADO" : "REANUDADO";
 
         System.out.println("Estado: " + estado);
+        
+        if (controladorPartida != null) controladorPartida.alternarPausa();
 
     }
 
@@ -112,6 +124,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         lblTemporizador.setText(
                 String.valueOf(Constante.TIEMPO_INICIAL_RONDA));
+         if (controladorPartida != null) controladorPartida.reiniciarPartida();
 
     }
 
