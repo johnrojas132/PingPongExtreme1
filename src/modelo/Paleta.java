@@ -27,6 +27,17 @@ public class Paleta {
     // Posición vertical 
     private volatile int y;
 
+    private volatile boolean congelada = false;
+
+private static final java.util.concurrent.ScheduledExecutorService PROGRAMADOR_DESCONGELADO =
+        java.util.concurrent.Executors.newSingleThreadScheduledExecutor(r -> {
+            Thread t = new Thread(r, "descongelar-paleta");
+            t.setDaemon(true);
+            return t;
+        });
+    
+    
+ 
     // Constructor, recibe la posición en X
     public Paleta(int x) {
         this.x = x;
@@ -34,8 +45,14 @@ public class Paleta {
         this.y = (ALTO_AREA_JUEGO - ALTO) / 2;
     }
 
+    
+    
     // Mueve la paleta hacia arriba
     public synchronized void moverArriba() {
+        
+        if (congelada) {
+        return;
+    }
         y -= VELOCIDAD;
 
         // Evita que salga por la parte superior
@@ -44,8 +61,12 @@ public class Paleta {
         }
     }
 
-    // Mueve la paleta hacia abajo
+    // Mueve la paleta hacia abajo el if congelado en el comando de la bola especial del integrante 3
     public synchronized void moverAbajo() {
+        
+        if (congelada) {
+        return;
+    }
         y += VELOCIDAD;
 
         // Evita que salga por la parte inferior
@@ -54,6 +75,16 @@ public class Paleta {
             y = limite;
         }
     }
+    //este es un soporte para la bola congelada 
+    public void congelar(long milisegundos) {
+    congelada = true;
+    PROGRAMADOR_DESCONGELADO.schedule(() -> congelada = false,
+            milisegundos, java.util.concurrent.TimeUnit.MILLISECONDS);
+}
+
+public boolean isCongelada() {
+    return congelada;
+}
 
     // Regresa la paleta al centro
     public void reiniciarPosicion() {
@@ -83,5 +114,5 @@ public class Paleta {
         boolean solapaV = bolaY < (y + ALTO) && (bolaY + diametroBola) > y;
         return solapaH && solapaV;
     }
-
+    
 }
