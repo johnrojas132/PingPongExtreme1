@@ -19,9 +19,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         setLocationRelativeTo(null); 
         configurarEventosTeclado();
         conectarBotones();
+        configurarComboDificultad();
     }
     private control.ControladorPaletas controladorPaletas;
-
+    private control.ControladorBolas controladorBolas;
+    
+    public void establecerControladorBolas(control.ControladorBolas cb) {
+    this.controladorBolas = cb;
+}
+    
     public void establecerControladorPaletas(control.ControladorPaletas cp) {
     this.controladorPaletas = cp;
     }
@@ -99,6 +105,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         requestFocusInWindow();
         
         if (controladorPartida != null) controladorPartida.iniciarPartida();
+         controladorBolas.cambiarDificultad(getDificultadSeleccionada());
+        controladorBolas.iniciar();
     }
 
     //boton Pausar/Reanudar 
@@ -111,7 +119,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         System.out.println("Estado: " + estado);
         
         if (controladorPartida != null) controladorPartida.alternarPausa();
-
+        if (controladorBolas != null) controladorBolas.iniciar();
     }
 
     // vuelve el marcador y el temporizador a sus valores iniciales
@@ -125,7 +133,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         lblTemporizador.setText(
                 String.valueOf(Constante.TIEMPO_INICIAL_RONDA));
          if (controladorPartida != null) controladorPartida.reiniciarPartida();
-
+         if (controladorBolas != null) controladorBolas.reiniciar();
     }
 
     //Devuelve el panel de juego para que otros integrantes dibujen sobre el
@@ -158,6 +166,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 lblTemporizador.setText(String.valueOf(segundos)));
 
     }
+    private void configurarComboDificultad() {
+    cmbDificultad.setModel(new javax.swing.DefaultComboBoxModel<>(logica.Dificultad.values()));
+    cmbDificultad.setSelectedItem(logica.Dificultad.NORMAL);
+}
+
+public logica.Dificultad getDificultadSeleccionada() {
+    Object seleccion = cmbDificultad.getSelectedItem();
+    return (seleccion instanceof logica.Dificultad) ? (logica.Dificultad) seleccion : logica.Dificultad.NORMAL;
+}
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -172,6 +189,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         btnPausarReanudar = new javax.swing.JButton();
         pnlJuego = new vista.PanelJuego();
         btnReiniciar = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
+        cmbDificultad = new javax.swing.JComboBox<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Ping Pong Multihilo Extreme");
@@ -225,6 +244,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         btnReiniciar.setMinimumSize(new java.awt.Dimension(155, 27));
         btnReiniciar.setPreferredSize(new java.awt.Dimension(120, 39));
 
+        jLabel1.setText("Dificultad");
+
+        cmbDificultad.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -232,10 +255,14 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addGap(0, 0, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(pnlJuego, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(pnlJuego, javax.swing.GroupLayout.DEFAULT_SIZE, 914, Short.MAX_VALUE)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addComponent(btnIniciar, javax.swing.GroupLayout.DEFAULT_SIZE, 165, Short.MAX_VALUE)
-                        .addGap(196, 196, 196)
+                        .addGap(18, 18, 18)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(cmbDificultad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(111, 111, 111)
                         .addComponent(btnPausarReanudar, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(203, 203, 203)
                         .addComponent(btnReiniciar, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -268,11 +295,18 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                     .addComponent(lblPuntosIzquierdo, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(24, 24, 24)
                 .addComponent(pnlJuego, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(24, 24, 24)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnPausarReanudar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnReiniciar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnIniciar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(24, 24, 24)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(btnPausarReanudar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnReiniciar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnIniciar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(26, 26, 26)
+                        .addComponent(jLabel1)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(cmbDificultad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
         );
 
@@ -308,6 +342,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JButton btnIniciar;
     private javax.swing.JButton btnPausarReanudar;
     private javax.swing.JButton btnReiniciar;
+    private javax.swing.JComboBox<Object> cmbDificultad;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel lblNombreDerecho;
     private javax.swing.JLabel lblNombreIzquierdo;
     private javax.swing.JLabel lblPuntosDerecho;

@@ -42,6 +42,9 @@ public class Main {
             // Le pasa el controlador de partida a la ventana
             ventana.establecerControladorPartida(controladorPaletas.getControladorPartida());
             ventana.establecerControladorPaletas(controladorPaletas);
+             control.ControladorBolas controladorBolas
+                    = new control.ControladorBolas(ventana, controladorPaletas);
+            ventana.establecerControladorBolas(controladorBolas);
         });
     }
 
@@ -65,3 +68,4 @@ public class Main {
     }
 
 }
+ 
